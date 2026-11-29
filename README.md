@@ -1,7 +1,7 @@
 # San Programming Language
 
 <div align="center">
-  <img src="./logo.png" alt="Arc Logo" width="150" height="150" style="border-radius: 50%;">
+  <img src="./file_00000000cc2c82078b0725f3aa2e6ec.png" alt="Arc Logo" width="150" height="150" style="border-radius: 50%;">
 </div>
 
 <div align="center">
