@@ -254,82 +254,99 @@ class Evaluator:
     def visit_BinaryOpNode(self, node: Any) -> Any:
         left = self.evaluate(node.left)
         operator = node.op.token_value
-        right = self.evaluate(node.right)
 
         if operator == '+':
             try:
-                return left + right
+                return left + self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line,node.op.col)
 
         elif operator == '-':
             try:
-                return left - right
+                return left - self.evaluate(node.right)
             except TypeError:
                 raise MalformedTypeOperation(node.op.line,node.op.col)
 
         elif operator == '*':
             try:
-                return left * right
+                return left * self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line,node.op.col)
         
         elif operator == '/':
             if right != 0:
-                return left / right
+                return left / self.evaluate(node.right)
+
             else:
                 raise ZeroDivisionError(right,left,node.op.line,node.op.col)
         elif operator == '**':
             try:
-                return left ** right
+                return left ** self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '>':
             try:
-                return left > right
+                return left > self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '<':
             try:
-                return left < right
+                return left < self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '<=':
             try:
-                return left <= right
+                return left <= self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '>=':
             try:
-                return left >= right
+                return left >= self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '==':
             try:
-                return left == right
+                return left == self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '!=':
             try:
-                return left != right
+                return left != self.evaluate(node.right)
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '&&':
             try:
-                return self.is_truthy(left) and self.is_truthy(right)
+                if self.is_truthy(left):
+                    return left and self.evaluate(node.right)
+                else:
+                    return False
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
         elif operator == '||':
             try:
-                return self.is_truthy(left) or self.is_truthy(right)
+                if self.is_truthy(left):
+                    return True
+                else:
+                    return False
+
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
 
