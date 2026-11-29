@@ -34,8 +34,8 @@ class ConstantMutation(Exception): #done
         super().__init__(f"class source.fatal:: environmental constant '{var}' is a constant,even explicit reassignment not allowed,\n\t\t---> interpreter exited with error[#INTRPTR003] line:col {line}:{col}")
 
 class ZeroDivisionError(Exception): #done
-    def __init__(self, right: Any, left: Any, line: int, col: int) -> None:
-        super().__init__(f"class source.fatal:: cannot divide by zero, mathematically undefined,\n\t\t---> undefined operation '{right}/{left}' interpreter exited with error[#INTRPTR004] line:col {line}:{col}")
+    def __init__(self, left: Any, right: Any, line: int, col: int) -> None:
+        super().__init__(f"class source.fatal:: cannot divide by zero, mathematically undefined,\n\t\t---> undefined operation '{left}/{right}' interpreter exited with error[#INTRPTR004] line:col {line}:{col}")
 
 class UndefinedFunc(Exception): #done
     def __init__(self, var: Any, line: int, col: int) -> None:
@@ -276,11 +276,13 @@ class Evaluator:
                 raise MalformedTypeOperation(node.op.line,node.op.col)
         
         elif operator == '/':
-            if right != 0:
-                return left / self.evaluate(node.right)
-
-            else:
-                raise ZeroDivisionError(right,left,node.op.line,node.op.col)
+            try:
+                right = self.evaluate(node.right)
+                if right != 0:
+                    return left / right
+                raise ZeroDivisionError(left, right, node.op.line, node.op.col)
+            except TypeError:
+                raise MalformedTypeOperation(node.op.line, node.op.col)
         elif operator == '**':
             try:
                 return left ** self.evaluate(node.right)
@@ -333,9 +335,8 @@ class Evaluator:
         elif operator == '&&':
             try:
                 if self.is_truthy(left):
-                    return left and self.evaluate(node.right)
-                else:
-                    return False
+                    return self.is_truthy(self.evaluate(node.right))
+                return False
 
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)
@@ -344,8 +345,7 @@ class Evaluator:
             try:
                 if self.is_truthy(left):
                     return True
-                else:
-                    return False
+                return self.is_truthy(self.evaluate(node.right))
 
             except TypeError:
                 raise MalformedTypeOperation(node.op.line, node.op.col)

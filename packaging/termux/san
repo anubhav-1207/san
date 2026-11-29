@@ -1,0 +1,15 @@
+#!/system/bin/sh
+# San launcher for Termux. Keep this file next to san.pyz.
+SELF=$0
+case "$SELF" in
+    */*) ;;
+    *) SELF=$(command -v -- "$SELF" 2>/dev/null || echo "$SELF") ;;
+esac
+DIR=${SELF%/*}
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "san: Python 3 is required. Install it with: pkg install python" >&2
+    exit 127
+fi
+
+exec python3 "$DIR/san.pyz" "$@"

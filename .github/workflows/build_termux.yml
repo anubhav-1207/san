@@ -1,0 +1,127 @@
+name: Build San for Termux
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  termux:
+    name: Termux package (all architectures)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Build Termux package
+        run: |
+          set -euo pipefail
+
+          rm -rf build/termux
+          mkdir -p build/termux/app
+
+          cp main.py build/termux/app/
+          cp -r src build/termux/app/src
+          find build/termux/app -name '__pycache__' -type d -prune -exec rm -rf {} +
+
+          python -m pip install --quiet --target build/termux/app colorama
+          find build/termux/app -name '__pycache__' -type d -prune -exec rm -rf {} +
+
+          cat > build/termux/app/__main__.py <<'PY'
+          import sys
+
+          from main import main
+
+          if __name__ == "__main__":
+              sys.exit(main())
+          PY
+
+          python -m zipapp build/termux/app \
+            -o build/termux/san.pyz \
+            -p "/data/data/com.termux/files/usr/bin/python3" \
+            -c
+
+          cp packaging/termux/san build/termux/san
+          cp packaging/termux/install.sh build/termux/install.sh
+          cp packaging/termux/README.md build/termux/README.md
+          chmod 755 build/termux/san build/termux/install.sh
+
+      - name: Smoke test Termux package
+        run: |
+          set -euo pipefail
+
+          cat > smoke.san <<'SAN'
+          dec x = 0
+          stdout(7 / 2)
+          stdout(0 || 5)
+          if (x != 0 && 10 / x > 1) { stdout("bad") } else { stdout("short") }
+          SAN
+
+          expected='3.5
+          True
+          short'
+
+          output=$(python3 build/termux/san.pyz smoke.san)
+          test "$output" = "$expected"
+
+          output=$(sh build/termux/san smoke.san)
+          test "$output" = "$expected"
+
+          python3 build/termux/san.pyz --version
+
+          # No arguments and no terminal must print usage, not hang.
+          set +e
+          python3 build/termux/san.pyz < /dev/null > noargs.out 2>&1
+          status=$?
+          set -e
+          test "$status" -eq 2
+          grep -q "Usage: san" noargs.out
+
+          sh -n build/termux/san
+          sh -n build/termux/install.sh
+
+          python3 - <<'PY'
+          import zipfile
+
+          required = {
+              "__main__.py",
+              "main.py",
+              "src/parser.py",
+              "src/interpreter.py",
+              "colorama/__init__.py",
+          }
+          with zipfile.ZipFile("build/termux/san.pyz") as archive:
+              names = set(archive.namelist())
+          missing = required - names
+          if missing:
+              raise SystemExit(f"san.pyz is missing: {sorted(missing)}")
+          PY
+
+      - name: Package Termux archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          tar -czf dist/san-termux-all-arch.tar.gz \
+            -C build/termux san san.pyz install.sh README.md
+
+      - name: Upload Termux package
+        uses: actions/upload-artifact@v4
+        with:
+          name: san-termux-all-arch
+          path: dist/san-termux-all-arch.tar.gz
+          if-no-files-found: error

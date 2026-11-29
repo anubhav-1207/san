@@ -57,6 +57,19 @@ Run `main.py`
 python main.py <file.san>
 ```
 
+### Prebuilt executables
+
+The GitHub Actions workflows publish these artifacts:
+
+- **Windows** — `san-windows-x86_64.zip`. Extract it and run `san.exe` from a
+  terminal, or double-click it and enter the path to a `.san` file.
+- **macOS** — `san-macos-arm64.tar.gz` or `san-macos-x86_64.tar.gz`. Extract
+  it and run `./san file.san`. If macOS blocks the unsigned binary, run
+  `xattr -d com.apple.quarantine san` once.
+- **Termux** — `san-termux-all-arch.tar.gz`. This is **not an APK**. Extract
+  it, run `sh install.sh`, then use `san file.san`. Python is required:
+  `pkg install python`.
+
 ### To use the TUI code editor for San, use:
 - Just the editor
 ```bash
