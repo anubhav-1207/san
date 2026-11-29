@@ -80,7 +80,7 @@ flux x = 1 //reassign variables
 ```c
 if (x > 5) {
   stdout("x is greater than 5")
-} else { // san does not support elif yet
+} else {
   stdout("x is 5 or less")
 }
 
