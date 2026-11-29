@@ -20,7 +20,7 @@
 
 ---
 
-San is a dynamically and strongly typed, statically-scoped programming language designed with simplicity and clarity in mind. It features a complete lexer, recursive descent parser, and tree-walking interpreter.
+San is a dynamically and strongly typed, dynamically-scoped programming language designed with simplicity and clarity in mind. It features a complete lexer, recursive descent parser, and tree-walking interpreter.
 [Visit Website](https://san-web-pi.vercel.app/)
 ## Features
 
@@ -34,10 +34,10 @@ San is a dynamically and strongly typed, statically-scoped programming language 
 - **Control Flow**: `if/elif/else` conditionals, `while` and `for` loops, `break` statements
 - **Functions**: First-class function definitions with parameters, closures, and `return` values
 - **I/O**: `stdout()` for printing, `scan(variable: type)` for user input
-- **Scoping**: Proper lexical scoping with environment chains
+- **Scoping**: Proper dynamic scoping with environment chains
 - **Standard Library**: Consisting of 50+ highly optimized in-built functions
 
-### [Try out San in your browser - might be broken, use only for small scripts.](https://san-qftd.onrender.com)
+### [Try out San in your browser](https://san-qftd.onrender.com)
 
 
 
