@@ -3,5 +3,8 @@
 // Language functionality is not implemented yet; this file is the placeholder
 // binary target for the Go rewrite.
 package main
+import "fmt"
 
-func main() {}
+func main(){
+	fmt.Println("Hello")
+}
