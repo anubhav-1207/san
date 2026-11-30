@@ -194,13 +194,13 @@ class Lexer:
             result = []
             while self.current_char() is not None and self.current_char() not in ('',' ','\t', '\n') and self.current_char() not in SYMBOLS:
                 result.append(self.advance())
-            text = "".join(result)
-            if text in KEYWORDS:
-                self.add(TT_KEYWORD,self.line,text)
-            elif text in ("True","False"):
-                self.add(TT_BOOL,self.line,text == "True") # text == True converts the text into actual boolean 
+            result = "".join(result)
+            if result in KEYWORDS:
+                self.add(TT_KEYWORD,self.line,result)
+            elif result in ("True","False"):
+                self.add(TT_BOOL,self.line,result == "True") # text == True converts the text into actual boolean 
             else:
-                self.add(TT_IDENT,self.line,text)
+                self.add(TT_IDENT,self.line,result)
 
 #=======================================================================================
         #---Read Numbers-----------------------------------------------------------------
@@ -210,15 +210,16 @@ class Lexer:
             while self.current_char() is not None and self.current_char() in "1234567890.":
                 result.append(self.advance())
             
-            number = "".join(result)
-            dot_count = number.count('.')
+            result = "".join(result)
+            dot_count = result.count('.')
             
-            if dot_count > 1:
-                raise InvalidFloatLiteral(number, self.line, self.col)
-            elif dot_count == 1:
-                self.add(TT_FLOAT, self.line, number)
-            else:
-                self.add(TT_INT, self.line, number)
+            match result.count('.') > 1:
+                case n if n > 1:
+                    raise InvalidFloatLiteral(result, self.line, self.col)
+                case 1:
+                    self.add(TT_FLOAT, self.line, result)
+                case _:
+                    self.add(TT_INT, self.line, result)
 
 
 #=======================================================================================
