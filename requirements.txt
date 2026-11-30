@@ -1,5 +1,0 @@
-flask
-gunicorn
-textual[syntax]
-pygments
-colorama

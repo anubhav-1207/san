@@ -1,5 +1,12 @@
 # San Programming Language
 
+> **Go rewrite (`san-go` branch):** this branch tracks the Go implementation.
+> Language functionality is not implemented yet; the repository contains the
+> package skeleton and documentation. The language documentation below is the
+> semantic reference from the original implementation. See
+> [`internal/README.md`](internal/README.md) for the package map and
+> [`cmd/README.md`](cmd/README.md) for executable entry points.
+
 <div align="center">
   <img src="./file_00000000cc2c82078b0725f3aa2e6ec1.png" alt="Arc Logo" width="150" height="150" style="border-radius: 50%;">
 </div>

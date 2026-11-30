@@ -1,5 +1,11 @@
 # SAN-16: a 16-bit CPU emulator written in San
 
+> **Historical reference:** the Python assembler, runner and benchmark harness
+> described below were removed when this repository moved to the Go
+> implementation. The ISA, architecture notes and `.sasm` programs are kept as
+> reference material. The commands in this file are not runnable on the
+> `san-go` branch.
+
 SAN-16 is a complete 16-bit CPU and assembler toolchain implemented in the
 [San programming language](https://github.com/anubhav-1207/san).  It lives in
 the `cpu/` folder of the San repository and is meant as a stress test: real
