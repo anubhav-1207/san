@@ -164,11 +164,11 @@ class Lexer:
         
 #=======================================================================================
         #---String Reader------------------------------------------------------
-        def read_strings(self,string_initialiser)-> None:
+        def read_strings(self,string_initialiser: str)-> None:
             """
             Called when the lexer spots a " or a ', and then continues reading till another of the like type is spotted.
             """
-            result = []
+            result: list = []
 
             while self.current_char() is not None and self.current_char() != string_initialiser:
                 if self.current_char() == '\n':
@@ -180,8 +180,8 @@ class Lexer:
 
             if self.current_char() == string_initialiser:
                 self.advance()
-                text = "".join(result)
-                self.add(TT_STR,self.line,text)
+                result = "".join(result)
+                self.add(TT_STR,self.line,result)
             else:
                 raise UnterminatedStringLiteral(self.line,self.col)
             
@@ -189,7 +189,7 @@ class Lexer:
         #---Ident/kWord Reader----------------------------------------------------------
         def read_ident(self) -> None:
             """
-            Checks if a given sequence of characters is a keyword or and identifier.
+            Checks if a given sequence of characters is a keyword or an identifier.
             """
             result = []
             while self.current_char() is not None and self.current_char() not in ('',' ','\t', '\n') and self.current_char() not in SYMBOLS:
