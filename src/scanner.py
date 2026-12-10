@@ -12,7 +12,7 @@ TT_INT = "INTEGER"
 TT_FLOAT = "FLOAT"
 TT_BOOL = "BOOLEAN"
 TT_STR = "STRING"
-TT_NUll = "NULL"
+TT_NULL = "NULL"
 
 #---Arithmetic Operators--------------------------------------------
 TT_PLUS = "PLUS"
@@ -66,7 +66,7 @@ KEYWORDS = {
     'if', 'else', 'elif',
     'loop', 'for', 'in', 'break', 'skip',
     'Null',
-    'use','scan'
+    'use','scan',
     'try', 'catch', 'drop',
     'int','float','str','bool',
 }

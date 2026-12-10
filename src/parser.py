@@ -326,12 +326,12 @@ class Parser:
                 raise ControlFLowError("if",self.current_token.line,self.current_token.col)
 
             elif_body = []
-            elif_condition = None
+            elif_condition = []
             while True:
                 if self.current_token and self.current_token.token_value == 'elif':
                     self.advance()
                     self.expect([TT_LPAREN])
-                    elif_condition = self.parse_logical_or()
+                    elif_condition.append(self.parse_logical_or())
                     self.expect([TT_RPAREN])
                     elif_body.append(self.parse_blocks()) 
                 else:
