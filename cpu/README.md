@@ -6,7 +6,7 @@ the `cpu/` folder of the San repository and is meant as a stress test: real
 control flow, memory, stacks, subroutines, arithmetic, bit operations, string
 processing and I/O, all running through San's tree-walking interpreter.
 
-The CPU is written in `emulator/cpu.san`.  The assembler is a small Python
+The CPU is written in `cpu.san`.  The assembler is a small Python
 tool because San has no file I/O; the emulator itself is 100% San.
 
 ```bash
@@ -144,7 +144,7 @@ This is the `cpu/` subproject of the San repository.
 
 ```text
 cpu/
-  emulator/cpu.san       the CPU, written in San
+  cpu.san                the CPU, written in San
   tools/sanasm.py        two-pass assembler + build driver
   tools/run_san.py       dependency-free San runner
   tools/bench.py         benchmark harness

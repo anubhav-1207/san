@@ -54,8 +54,8 @@ class UnrecognisedBinaryOp(Exception): #done
         super().__init__(f"class source.non-fatal:: unrecognised binary operator encountered - this error was not even possible to occur, if it did, congratulations, you went horribly wrong somewhere. You're on your own now - '{op}' ,\n\t\t---> interpreter exited with error[#INTRPTR006] line:col {line}:{col}")
 
 class InsufficientFuncArgs(Exception): #done
-    def __init__(self, len_of_params: int, arguments_number: int, line: int, col: int) -> None:
-        super().__init__(f"class source.fatal:: in-built function did not received number of specified arguments ?? \n{len_of_params} were expected. got {arguments_number} instead,\n\t---> interpreter exited with error[#INTRPTR007] line:col {line}:{col}")
+    def __init__(self, len_of_params: Any, arguments_number: int, line: int, col: int) -> None:
+        super().__init__(f"class source.fatal:: function received the wrong number of arguments ?? \n{len_of_params} were expected. got {arguments_number} instead,\n\t---> interpreter exited with error[#INTRPTR007] line:col {line}:{col}")
 
 class InvalidLibraryImported(Exception): #done
     def __init__(self, library: str, line: int, col: int) -> None:
@@ -431,7 +431,7 @@ class Evaluator:
             result = None
             for stmt in node.else_body:
                 result = self.evaluate(stmt)
-                return result
+            return result
 
         return None
     
@@ -439,10 +439,18 @@ class Evaluator:
 
     def visit_WhileNode(self, node: Any) -> Any:
         result: Any = None
-        try:            
+        try:
             while self.is_truthy(self.evaluate(node.condition)):
-                for stmt in node.while_body:
-                    result = self.evaluate(stmt)        
+                # Every iteration gets a fresh scope, so `dec` inside the body
+                # does not collide with the previous iteration.
+                iteration_env = Environment(parent=self.current_env)
+                previous_env = self.current_env
+                self.current_env = iteration_env
+                try:
+                    for stmt in node.while_body:
+                        result = self.evaluate(stmt)
+                finally:
+                    self.current_env = previous_env
         except BreakException:
             pass
         return result
@@ -469,22 +477,16 @@ class Evaluator:
                     line = node.func_name.line
                     col = node.func_name.col
 
-                raise InsufficientFuncArgs(len(func_def.expected_args), line, col)
+                raise InsufficientFuncArgs(func_def.expected_args, len(evaluated_args), line, col)
         
             return func_def.method(evaluated_args)
 
         #---User Defined Functions----------------------------------
+        if len(func_def.func_params) != len(node.func_args):
+            raise InsufficientFuncArgs(len(func_def.func_params), len(node.func_args), node.func_name.line, node.func_name.col)
+
         for i, param in enumerate(func_def.func_params):
-            if len(func_def.func_params) != len(node.func_args):
-                raise InsufficientFuncArgs(len(func_def.func_params),len(node.func_args), node.func_name.line,node.func_name.col)
-
-            try:
-                arg_value = self.evaluate(node.func_args[i])
-            except UndefinedVariable:
-                raise 
-
-            except Exception:
-                raise InsufficientFuncArgs(len(func_def.func_params), node.func_name.line, node.func_name.col)
+            arg_value = self.evaluate(node.func_args[i])
             func_env.define(param, arg_value)
         
         #---Switch Environments/Scopes--------
@@ -500,7 +502,9 @@ class Evaluator:
         except ReturnException as e:
             result = e.value
 
-        self.current_env = old_env 
+        finally:
+            self.current_env = old_env
+
         return result
 
 
@@ -534,26 +538,26 @@ class Evaluator:
         statements = node.statements
 
         previous_env = self.current_env #store the current scope so we can switch later
-        loop_env = Environment(parent=previous_env) #create new scope for the loop
-        
-        try:
-            self.current_env = loop_env #switch to new scope 
 
+        try:
             for i in iterable:
-                if variable.token_value in loop_env.vars: #check if the variable is already defined in the current scope
-                    self.current_env.update_local(variable, i)
-                else: #if not defined, create the variable
-                    self.current_env.define(variable, i)        
-                
-                for stmt in statements: #actually starts executing the loop now
-                    result = self.evaluate(stmt)
-            
-            return result
+                # Fresh scope per iteration: the loop variable and any `dec`
+                # in the body are local to that iteration.
+                iteration_env = Environment(parent=previous_env)
+                self.current_env = iteration_env
+                iteration_env.define(variable, i)
+
+                try:
+                    for stmt in statements:
+                        result = self.evaluate(stmt)
+                finally:
+                    self.current_env = previous_env
         except BreakException:
             pass
-        
         finally:
             self.current_env = previous_env #switch to the previous scope after the loop is done executing
+
+        return result
 
     def visit_TupleLiteralNode(self, node: Any) -> tuple[Any, ...]:
         tuple_ = []

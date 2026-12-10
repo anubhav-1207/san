@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 from sanasm import Assembler  # noqa: E402
 
-EMULATOR = ROOT / "emulator" / "cpu.san"
+EMULATOR = ROOT / "cpu.san"
 RUNNER = ROOT / "tools" / "run_san.py"
 
 PRIMES_TO_200 = [

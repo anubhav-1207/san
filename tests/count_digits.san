@@ -2,6 +2,6 @@ dec n = 12345
 dec count = 0
 while (n > 0) {
   flux count = count + 1
-  flux n = n / 10
+  flux n = setint(n / 10)
 }
 stdout(count)

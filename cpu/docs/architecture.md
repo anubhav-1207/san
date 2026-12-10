@@ -1,7 +1,7 @@
 # SAN-16 CPU architecture
 
 SAN-16 is a 16-bit CPU implemented in San and stored in the `cpu/` folder of
-the San repository.  The CPU is a library: `emulator/cpu.san` defines the
+the San repository.  The CPU is a library: `cpu.san` defines the
 machine, and the assembler appends a program image and a `boot()` call to make
 a runnable `.san` file.
 
@@ -77,7 +77,7 @@ of the instruction after the call, which is simply the already-incremented
 
 ## San representation of the machine
 
-The CPU state is a set of globals in `emulator/cpu.san`:
+The CPU state is a set of globals in `cpu.san`:
 
 ```c
 dec REGS = []          // 16 one-element arrays
@@ -296,7 +296,7 @@ build/<name>.lst    address/word listing
 The generated file is literally:
 
 ```c
-// emulator/cpu.san contents
+// cpu.san contents
 dec PROGRAM = [ ... ]
 dec INPUT = [ ... ]
 dec GUEST_EXIT = boot(PROGRAM, INPUT)
@@ -371,7 +371,7 @@ Machine-side extensions that would fit the current design:
 
 ```text
 cpu/
-  emulator/cpu.san       CPU implementation
+  cpu.san                CPU implementation
   tools/sanasm.py        assembler and build driver
   tools/run_san.py       dependency-free San runner
   tools/bench.py         benchmark harness

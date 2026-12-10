@@ -177,7 +177,7 @@ dec b = 3;
 dec sum = a + b;       // 13 (Addition)
 dec diff = a - b;      // 7  (Subtraction)
 dec product = a * b;   // 30 (Multiplication)
-dec quotient = a / b;  // 3  (Division)
+dec quotient = a / b;  // 3.333...  (Division returns a float)
 dec power = a ** b;    // 1000 (Exponentiation)
 ```
 **4.2 Comparison Operators**

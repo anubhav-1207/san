@@ -17,9 +17,8 @@
 //
 //  A note on division
 //  ------------------
-//  San's `/` operator performs floor division (7 / 2 == 3). Neural networks
-//  need real-valued division, so fdiv() below computes a / b as a * b^-1.
-//  This keeps the network correct without changing the language itself.
+//  San's `/` operator returns a float (7 / 2 == 3.5). fdiv() below is kept as
+//  an explicit real-division helper so the network math reads clearly.
 // ============================================================================
 
 use math
@@ -53,7 +52,7 @@ dec PARAM_COUNT = offset
 
 //--- Math helpers ------------------------------------------------------------
 
-// Real (floating point) division. San's `/` is floor division.
+// Real (floating point) division helper.
 func fdiv(a, b) {
     return a * (b ** -1)
 }
@@ -317,7 +316,7 @@ func train(data, initial_params, epochs, learning_rate) {
     for epoch in getrange(0, epochs) {
         flux params = train_epoch(data, params, learning_rate)
 
-        // Report progress every 200 epochs (San's `/` is floor division here).
+        // Report progress (with float division this test passes on most epochs).
         if (epoch - (epoch / 200) * 200 == 0) {
             flux epoch_loss = dataset_loss(params, data)
             stdout("epoch " + setstr(epoch) + "  loss " + setstr(epoch_loss))

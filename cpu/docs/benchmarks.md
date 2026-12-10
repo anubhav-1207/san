@@ -10,7 +10,7 @@ against the repository runtime at commit `54c53c6` (the boolean-token fix).
 | Host | Android phone, OpenCode Mobile built-in Ubuntu |
 | Python | CPython 3.12.3 |
 | San runtime | repository `src/` at `54c53c6` |
-| CPU implementation | `cpu/emulator/cpu.san` |
+| CPU implementation | `cpu/cpu.san` |
 | Date | 2026-11-16 |
 
 All timings are wall-clock and include starting a fresh Python process,

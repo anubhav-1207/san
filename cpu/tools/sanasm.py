@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-EMULATOR = ROOT / "emulator" / "cpu.san"
+EMULATOR = ROOT / "cpu.san"
 RUNNER = ROOT / "tools" / "run_san.py"
 
 # ---------------------------------------------------------------------------
