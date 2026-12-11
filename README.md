@@ -1,7 +1,7 @@
 # San Programming Language
 
 <div align="center">
-  <img src="./file_00000000cc2c82078b0725f3aa2e6ec1.png" alt="Arc Logo" width="150" height="150" style="border-radius: 50%;">
+  <img src="./file_00000000cc2c82078b0725f3aa2e6ec1.png" alt="San Logo" width="150" height="150" style="border-radius: 50%;">
 </div>
 
 <div align="center">
@@ -20,7 +20,7 @@
 
 ---
 
-San is a dynamically and strongly typed, dynamically-scoped programming language designed with simplicity and clarity in mind. It features a complete lexer, recursive descent parser, and tree-walking interpreter.
+San is a dynamically typed, dynamically scoped programming language designed with simplicity and clarity in mind. It features a complete lexer, recursive descent parser, and tree-walking interpreter.
 [Visit Website](https://san-web-pi.vercel.app/)
 ## Features
 
@@ -32,10 +32,10 @@ San is a dynamically and strongly typed, dynamically-scoped programming language
 - **Indexing**: Access elements by index in a `string` or an `array`
 - **Slicing**: Access elements within an origin and destination indices
 - **Control Flow**: `if/elif/else` conditionals, `while` and `for` loops, `break` statements
-- **Functions**: First-class function definitions with parameters, closures, and `return` values
+- **Functions**: Named function definitions with parameters and `return` values
 - **I/O**: `stdout()` for printing, `scan(variable: type)` for user input
-- **Scoping**: Proper dynamic scoping with environment chains
-- **Standard Library**: Consisting of 50+ highly optimized in-built functions
+- **Scoping**: Dynamic scoping with environment chains (a called function resolves names through its caller's scope)
+- **Standard Library**: 60 built-in functions for math, strings, arrays, random numbers, time and I/O
 
 ### [Try out San in your browser](https://san-qftd.onrender.com)
 
@@ -66,6 +66,7 @@ The GitHub Actions workflows publish these artifacts:
 - **macOS** — `san-macos-arm64.tar.gz` or `san-macos-x86_64.tar.gz`. Extract
   it and run `./san file.san`. If macOS blocks the unsigned binary, run
   `xattr -d com.apple.quarantine san` once.
+- **Linux** — `san-linux-x86_64.tar.gz`. Extract it and run `./san file.san`.
 - **Termux** — `san-termux-all-arch.tar.gz`. This is **not an APK**. Extract
   it, run `sh install.sh`, then use `san file.san`. Python is required:
   `pkg install python`.
@@ -105,7 +106,7 @@ while (i < 10) {
   flux i = i + 1
 }
 
-for i in iterrange(1,100){
+for i in getrange(1,100){
   stdout(i)
 }
 ```
@@ -136,9 +137,9 @@ multi line comment */
 ## Arrays
 ```c
 dec x = [1,2,3,4] //declare a mutable array
-name = x[0] //assign array element to a variable using indexing 
+dec name = x[0] //assign array element to a variable using indexing
 stdout(name)
-stdout(y[0]) //direct printing of the element of array
+stdout(x[0]) //direct printing of the element of array
 ```
 
 ## Tuples
@@ -206,9 +207,9 @@ Change the `LAYERS` array at the top of the file to try another shape, such as
 
 ## CPU emulator
 
-[`cpu/`](cpu/README.md) contains SAN-16, a 16-bit CPU emulator and assembler
-toolchain written in San. It exercises memory, stacks, recursion, flags,
-bitwise operations, strings and I/O. Start with:
+[`cpu/`](cpu/README.md) contains SAN-16, a 16-bit CPU emulator written in
+San, with a Python assembler and runner. It exercises memory, stacks,
+recursion, flags, bitwise operations, strings and I/O. Start with:
 
 ```bash
 cd cpu
@@ -227,9 +228,11 @@ San consists of the following core components:
 - **Interpreter**: It uses the visitor pattern method to visit and execute nodes.
 
 # Limitations
-- No module system
+- No user module system (`use` only loads built-in libraries)
 - Single threaded execution
-- No type system
+- No static type system (values are checked at runtime)
+- No first-class functions or closures (a function cannot be stored, passed or returned)
+- No array or tuple element assignment (`x[0] = value` is not supported)
 
 # Strengths
 San is a programming language that has a great potential to be someone's first language because when you're learning San, you are learning the conventions as well as structure and syntax of various other languages such as C, C++, Python, JavaScript. 
