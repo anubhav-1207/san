@@ -95,6 +95,15 @@ class SlicingNode(AST):
     def __repr__(self):
         return f"(SLICING {self.array}[{self.start_index}:{self.end_index}:{self.steps}]"
 
+class IndexAssignNode(AST): # for the array[n] = value
+    def __init__(self,array,index, value):
+        self.array = array 
+        self.index = index
+        self.value = value 
+    
+    def __repr__(self):
+        return f"(INDEX ASSIGNMENT {self.array}[{self.index}] = {self.value}"
+
 #---Variable Assignment Node--------------------------------------------------------
 class VarAssignNode(AST):
     def __init__(self, var_name_token, value_node,is_const):

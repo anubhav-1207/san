@@ -240,6 +240,20 @@ class Evaluator:
         end_index = self.evaluate(node.end_index)
         steps = self.evaluate(node.steps)
         return array_value[start_index:end_index:steps]
+    
+    def visit_IndexAssignNode(self, node: Any) -> Any:
+        array = self.current_env.lookup(node.array)
+        index = self.evaluate(node.index)
+        value = self.evaluate(node.value)
+
+        try:
+            array[index] = value
+        except IndexError:
+            raise OutOfBoundsError(node.array.token_value, node.array.line, node.array.col)
+        except TypeError:
+            raise MalformedTypeOperation(node.array.line, node.array.col)
+        return value
+        
 
     def visit_UnaryOpNode(self, node: Any) -> Any:
         operand = self.evaluate(node.value)
