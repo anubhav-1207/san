@@ -160,6 +160,7 @@ class Parser:
             self.advance()
             var_token = self.expect([TT_IDENT])
 
+            index = None
             if self.current_token and self.current_token.type_ == TT_LBRACKET:
                 self.expect([TT_LBRACKET])
                 index = self.parse_logical_or()
@@ -167,10 +168,9 @@ class Parser:
 
             self.expect([TT_EQ])
             value = self.parse_logical_or()
-            if not index:
+            if index is None:
                 return VarReassignNode(var_token, value)
-            else:
-                return IndexAssignNode(var_token,index,value)
+            return IndexAssignNode(var_token, index, value)
         
         #---IDENTIFIERS-----------------------------------------------------
         elif self.match([TT_IDENT]):
