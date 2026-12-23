@@ -1,7 +1,7 @@
 # San Programming Language
 
 <div align="center">
-  <img src="./file_00000000cc2c82078b0725f3aa2e6ec1.png" alt="San Logo" width="150" height="150" style="border-radius: 50%;">
+  <img src="./assets/san_logo.png" alt="San Logo" width="150" height="150" style="border-radius: 50%;">
 </div>
 
 <div align="center">
@@ -52,20 +52,6 @@ cd san
 ```bash
 python main.py <file.san>
 ```
-
-### Prebuilt Executables
-
-The GitHub Actions workflows publish these artifacts:
-
-- **Windows** — `san-windows-x86_64.zip`. Extract it and run `san.exe` from a
-  terminal, or double-click it and enter the path to a `.san` file.
-- **macOS** — `san-macos-arm64.tar.gz` or `san-macos-x86_64.tar.gz`. Extract
-  it and run `./san file.san`. If macOS blocks the unsigned binary, run
-  `xattr -d com.apple.quarantine san` once.
-- **Linux** — `san-linux-x86_64.tar.gz`. Extract it and run `./san file.san`.
-- **Termux** — `san-termux-all-arch.tar.gz`. This is **not an APK**. Extract
-  it, run `sh install.sh`, then use `san file.san`. Python is required:
-  `pkg install python`.
 
 ### TUI Code Editor
 
@@ -246,10 +232,6 @@ San consists of the following core components:
 - No static type system (values are checked at runtime)
 - No first-class functions or closures (a function cannot be stored, passed or returned)
 - No array or tuple element assignment (`x[0] = value` is not supported)
-
-## Strengths
-
-San is a programming language that has a great potential to be someone's first language because when you're learning San, you are learning the conventions as well as structure and syntax of various other languages such as C, C++, Python, JavaScript.
 
 ## Why I Made San
 
